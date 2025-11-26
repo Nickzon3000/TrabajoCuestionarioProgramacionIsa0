@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bienvenido</title>
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body class="inicio">
+<div class="contenedor">
+    <h1>Bienvenido al Cuestionario de Cultura General</h1>
+
+    <p class="p1b">Ingresa tu nombre para comenzar:</p>
+
+    <input type="text" id="nombreJugador" placeholder="Tu nombre..."
+           style="display:block; margin:10px auto; padding:8px; width:60%; font-size:1rem;">
+
+    <button class="boton1" onclick="guardarNombre()">Comenzar Cuestionario</button>
+</div>
+
+<script>
+function guardarNombre() {
+    let nombre = document.getElementById("nombreJugador").value.trim();
+
+    if (nombre === "") {
+        alert("Debes ingresar un nombre para jugar.");
+        return;
+    }
+
+    localStorage.setItem("nombreActual", nombre);
+    window.location.href = "cuestionario.html";
+}
+</script>
+
+</body>
